@@ -9,7 +9,7 @@ Personal academic website of Sebastian Garcia-Torres. Static HTML, no build step
 - `CNAME` — custom domain for GitHub Pages (`www.sgarciatorres.com`)
 - `assets/` — add these two files here:
   - `photo.jpg` — your portrait (roughly 400×500 px or larger; the page crops it to 180×220). If missing, the page simply hides the image slot.
-  - `garcia_torres_cv.pdf` — your CV (the "Download CV" button links to it)
+  - `cv.pdf` — your CV (the "Open CV" button links to it); keep this filename so the URL stays stable
 
 ## Deploy on GitHub Pages
 
