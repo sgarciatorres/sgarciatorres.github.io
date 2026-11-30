@@ -91,7 +91,7 @@
   }
   a { color: var(--crimson); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  a:focus-visible, summary:focus-visible, button:focus-visible {
+  a:focus-visible, button:focus-visible {
     outline: 2px solid var(--crimson);
     outline-offset: 3px;
     border-radius: 2px;
@@ -347,32 +347,6 @@
   .pub-links a { margin: 0; }
   /* An inline aside that sits in the link row without looking clickable. */
   .pub-note { color: var(--muted); }
-  .pub summary {
-    cursor: pointer;
-    color: var(--muted);
-    font-size: 0.93rem;
-    letter-spacing: 0.03em;
-    list-style: none;
-    user-select: none;
-    display: inline-block;
-    padding: 0.1rem 0;
-  }
-  .pub summary:hover { color: var(--crimson); }
-  .pub summary::-webkit-details-marker { display: none; }
-  .pub summary::before { content: "+ "; color: var(--crimson); font-weight: 600; }
-  .pub details[open] summary::before { content: "− "; }
-  .pub details p {
-    margin: 0.75rem 0 0.25rem;
-    max-width: 40em;
-    font-size: 1rem;
-    line-height: 1.68;
-    color: var(--muted);
-    background: var(--card);
-    border: 1px solid var(--hairline);
-    border-left: 2px solid var(--crimson-soft);
-    padding: 1.1rem 1.25rem;
-    border-radius: 3px;
-  }
 
   /* CV */
   .cv-download {
@@ -469,8 +443,6 @@
     .pub-title { font-size: 1.2rem; }
     .group + .group .pub-title { font-size: 1.08rem; }
     .pub-meta { font-size: 0.98rem; }
-    .pub summary { padding: 0.35rem 0; }
-    .pub details p { padding: 0.95rem 1rem; font-size: 0.97rem; }
 
     /* Year above its entries reads better than a 5.5rem indent at this width. */
     dl.conf dt { float: none; width: auto; margin-bottom: 0.15rem; }
@@ -549,16 +521,13 @@
 
         <article class="pub">
           <p class="pub-title">Women in Political Power and School Closure during COVID Times</p>
-          <p class="pub-meta">with <a href="https://www.wiwiss.fu-berlin.de/en/fachbereich/vwl/danzer/Team/Professorin/Natalia-Danzer/index.html" target="_blank" rel="noopener">Natalia Danzer</a>, <a href="https://sites.google.com/site/maxfriedrichsteinhardt/home" target="_blank" rel="noopener">Max Steinhardt</a>, and <a href="https://www.lucastella.eu/" target="_blank" rel="noopener">Luca Stella</a> &middot; <em class="pub-venue">Economic Policy</em>, 2024, 39(120), 765&ndash;810</p>
+          <p class="pub-meta">with <a href="https://www.wiwiss.fu-berlin.de/fachbereich/vwl/danzer/Team/Professorin/index.html" target="_blank" rel="noopener">Natalia Danzer</a>, <a href="https://sites.google.com/site/maxfriedrichsteinhardt/home" target="_blank" rel="noopener">Max Steinhardt</a>, and <a href="https://www.lucastella.eu/" target="_blank" rel="noopener">Luca Stella</a> &middot; <em class="pub-venue">Economic Policy</em>, 2024, 39(120), 765&ndash;810</p>
           <p class="pub-links">
-            <a href="https://doi.org/10.1093/epolic/eiae033" target="_blank" rel="noopener">Publication</a>
+            <a href="papers/women-political-power/" target="_blank" rel="noopener">Abstract</a>
+            <a href="https://doi.org/10.1093/epolic/eiae033" target="_blank" rel="noopener">Paper</a>
             <a href="https://cepr.org/voxeu/columns/womens-political-representation-matters-evidence-school-closures-during-pandemic" target="_blank" rel="noopener">VoxEU column</a>
             <a href="https://nadaesgratis.es/admin/la-representacion-de-las-mujeres-en-la-politica-importa-evidencia-de-los-cierres-escolares-durante-la-pandemia" target="_blank" rel="noopener">Nada es Gratis</a>
           </p>
-          <details>
-            <summary>Abstract</summary>
-            <p>This study explores the relationship between women&rsquo;s representation in political power and school closures during the COVID-19 pandemic. Using a cross-country dataset in Europe, we document a striking negative relationship between the share of female members in national governments and school closures. We show that a one standard deviation increase in female members of national governments is associated with a significant reduction in the likelihood of school lockdowns by 24% relative to the average share of school closures. This result is robust to an extensive set of sensitivity checks. We attribute this pattern to a higher awareness of female politicians about the potential costs that school closures imply for families, in particular working mothers with young children.</p>
-          </details>
         </article>
       </div>
 
@@ -568,30 +537,24 @@
         <article class="pub">
           <p class="pub-title">Risky Peers and Crime</p>
           <p class="pub-meta">with <a href="https://sites.google.com/site/oliviermarie/" target="_blank" rel="noopener">Olivier Marie</a> and <a href="https://sites.google.com/site/maxfriedrichsteinhardt/" target="_blank" rel="noopener">Max Steinhardt</a></p>
-          <p class="pub-links"><a href="https://drive.google.com/file/d/1dhB8eRJ2n1FpPF9uL2h4-RWdoukheg6Q/view?usp=sharing" target="_blank" rel="noopener">Slides</a><span class="pub-note">(manuscript soon available)</span></p>
-          <details>
-            <summary>Abstract</summary>
-            <p>This paper investigates how youth peer environments shape long-term criminal outcomes. While peer influence is known to affect adolescent behavior, we still lack causal evidence on how much peers matter for criminal involvement&mdash;both as perpetrators and as victims. Using rich data from the Add Health study, we estimate the causal effect of exposure to risk-prone peers during adolescence on adult crime. Because risk preference is only partially observed in the data, we use machine learning techniques to impute missing responses and construct school-cohort level measures of peer risk attitudes. We then exploit variation in peer composition across school grades to identify the effect of peer exposure on future criminal outcomes. We provide the first causal evidence that adolescent peer risk preferences influence both criminal perpetration and victimization. Individuals exposed to a higher share of risk-prone peers are significantly more likely to engage in crime later in life. These effects are especially pronounced for same-gender peers and are notably strong among women. Our findings underscore the importance of peer environments in shaping gendered pathways into crime and highlight the role of social risk transmission in long-term behavioral development.</p>
-          </details>
+          <p class="pub-links"><a href="papers/risky-peers/" target="_blank" rel="noopener">Abstract</a><a href="https://drive.google.com/file/d/1dhB8eRJ2n1FpPF9uL2h4-RWdoukheg6Q/view?usp=sharing" target="_blank" rel="noopener">Slides</a><span class="pub-note">(manuscript soon available)</span></p>
         </article>
 
         <article class="pub">
           <p class="pub-title">The Effect of Interracial Peers on Political Preferences: Evidence from Longitudinal Data from Schools in the United States</p>
-          <p class="pub-links"><a href="papers/interracial-peers/read/" target="_blank" rel="noopener">Working paper</a></p>
-          <details>
-            <summary>Abstract</summary>
-            <p>This study explores the enduring influence of Black peers in school on their classmates&rsquo; future political preferences. Using comprehensive panel data from a representative sample of US school students followed over time, I leverage quasi-random variation in the share of Black peers across cohorts within a school. The results suggest that a higher proportion of same-gender Black peers is associated with a lower likelihood of holding conservative political preferences in the future. I focus on political preferences in a period in the United States, when race was a highly decisive issue, i.e., the election year of Barack Obama, thus highlighting the importance of topic salience on peer effects. I provide suggestive evidence for the argument that the re-categorization of different racial groups into a shared school-belonging identity may be one of the forces behind these results.</p>
-          </details>
+          <p class="pub-links"><a href="papers/interracial-peers/" target="_blank" rel="noopener">Abstract</a><a href="papers/interracial-peers/read/" target="_blank" rel="noopener">Working paper</a></p>
         </article>
 
         <article class="pub">
           <p class="pub-title">Polygyny and Child Marriage in Sub-Saharan Africa</p>
           <p class="pub-meta">with <a href="https://sites.harvard.edu/laferrara/" target="_blank" rel="noopener">Eliana La Ferrara</a></p>
+          <p class="pub-links"><a href="papers/polygyny-child-marriage/" target="_blank" rel="noopener">Project description</a></p>
         </article>
 
         <article class="pub">
           <p class="pub-title">Buffalo Soldiers</p>
           <p class="pub-meta">with <a href="https://andreas-ferrara.com/" target="_blank" rel="noopener">Andreas Ferrara</a> and <a href="https://sites.google.com/site/maxfriedrichsteinhardt/" target="_blank" rel="noopener">Max Steinhardt</a></p>
+          <p class="pub-links"><a href="papers/buffalo-soldiers/" target="_blank" rel="noopener">Project description</a></p>
         </article>
       </div>
     </div>
