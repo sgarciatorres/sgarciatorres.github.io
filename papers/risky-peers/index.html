@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Risky Peers and Crime — Sebastian Garcia-Torres</title>
+<meta name="description" content="This paper investigates how youth peer environments shape long-term criminal outcomes.">
+<link rel="canonical" href="https://www.sgarciatorres.com/papers/risky-peers/">
+<meta property="og:title" content="Risky Peers and Crime — Sebastian Garcia-Torres">
+<meta property="og:description" content="This paper investigates how youth peer environments shape long-term criminal outcomes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.sgarciatorres.com/papers/risky-peers/">
+<script>
+  // Before paint, so a saved theme applies without a flash. Same key as the home page.
+  (function () {
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    } catch (e) {}
+  })();
+</script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/papers/papers.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="wordmark" href="/">Sebastian Garcia-Torres</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#about">About</a>
+      <a href="/#research" class="active">Research</a>
+      <a href="/#cv">CV</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch theme">
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.7v2M12 19.3v2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M2.7 12h2M19.3 12h2M5.2 18.8l1.4-1.4M17.4 6.6l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6 8.5 8.5 0 1 0 20.4 14.2Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="paper">
+  <p class="rail"><a href="/papers/">Research</a></p>
+  <div class="paper-body">
+  <h1>Risky Peers and Crime</h1>
+  <p class="authors"><span class="me">Sebastian Garcia-Torres</span>, <a href="https://sites.google.com/site/oliviermarie/" target="_blank" rel="noopener">Olivier Marie</a> and <a href="https://sites.google.com/site/maxfriedrichsteinhardt/home" target="_blank" rel="noopener">Max Steinhardt</a></p>
+  <p class="status">Manuscript available by request. Slides available <a href="https://drive.google.com/file/d/1dhB8eRJ2n1FpPF9uL2h4-RWdoukheg6Q/view?usp=sharing" target="_blank" rel="noopener">here</a></p>
+  <section class="paper-text" aria-labelledby="label">
+    <h2 id="label">Abstract</h2>
+    <p>This paper investigates how youth peer environments shape long-term criminal outcomes. While peer influence is known to affect adolescent behavior, we still lack causal evidence on how much peers matter for criminal involvement—both as perpetrators and as victims. Using rich data from the Add Health study, we estimate the causal effect of exposure to risk-prone peers during adolescence on adult crime. Because risk preference is only partially observed in the data, we use machine learning techniques to impute missing responses and construct school-cohort level measures of peer risk attitudes. We then exploit variation in peer composition across school grades to identify the effect of peer exposure on future criminal outcomes. We provide the first causal evidence that adolescent peer risk preferences influence both criminal perpetration and victimization. Individuals exposed to a higher share of risk-prone peers are significantly more likely to engage in crime later in life. These effects are especially pronounced for same-gender peers and are notably strong among women. Our findings underscore the importance of peer environments in shaping gendered pathways into crime and highlight the role of social risk transmission in long-term behavioral development.</p>
+  </section>
+  <p class="back"><a href="/papers/">&larr; All research</a></p>
+  </div>
+</article>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>&copy; 2026 Sebastian Garcia-Torres</span>
+    <span><a href="/">Home</a> &nbsp;&middot;&nbsp; <a href="/imprint.html">Imprint &amp; privacy</a></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var toggle = document.querySelector('.theme-toggle');
+  if (!toggle) return;
+  root.classList.add('has-js');
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+  var sun = toggle.querySelector('.icon-sun');
+  var moon = toggle.querySelector('.icon-moon');
+  var currentTheme = function () {
+    var set = root.getAttribute('data-theme');
+    return set === 'dark' || set === 'light' ? set : (systemDark.matches ? 'dark' : 'light');
+  };
+  var sync = function () {
+    var dark = currentTheme() === 'dark';
+    sun.style.display = dark ? 'block' : 'none';
+    moon.style.display = dark ? 'none' : 'block';
+    var label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    toggle.setAttribute('aria-label', label);
+    toggle.setAttribute('title', label);
+  };
+  toggle.addEventListener('click', function () {
+    var next = currentTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    sync();
+  });
+  if (systemDark.addEventListener) systemDark.addEventListener('change', sync);
+  else if (systemDark.addListener) systemDark.addListener(sync);
+  sync();
+})();
+</script>
+</body>
+</html>
