@@ -185,6 +185,36 @@ html.has-js .theme-toggle { display: inline-flex; align-items: center; justify-c
 .entries .authors { font-size: 1.02rem; }
 .entries .status { font-size: 0.98rem; }
 
+/* ---- Reader: /papers/<slug>/read/ ---- */
+.reader { max-width: 54rem; margin: 0 auto; padding: 2.5rem 0 4rem; }
+.reader .up { margin-bottom: 1.4rem; }
+.reader-title {
+  font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0 0 1.1rem;
+  text-wrap: balance;
+}
+.reader-actions { margin: 0 0 1.8rem; }
+.pill {
+  display: inline-block;
+  font-size: 0.95rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  transition: border-color 0.2s ease;
+}
+.pill:hover { border-color: var(--crimson); text-decoration: none; }
+.pdf-status { color: var(--muted); }
+/* Sheets of paper stay white in dark mode too: it is the PDF itself. */
+.pdf-page {
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--hairline), 0 2px 10px rgba(0, 0, 0, 0.07);
+  margin: 0 0 1.25rem;
+}
+.pdf-page canvas { display: block; width: 100%; height: auto; }
+
 footer.site {
   border-top: 1px solid var(--hairline);
   padding: 1.6rem 0 2.2rem;
@@ -207,5 +237,8 @@ footer.site .wrap { display: flex; justify-content: space-between; gap: 1rem; fl
   .paper-links a { padding: 0.45rem 1rem; }
   .index h2 { margin-top: 2.6rem; }
   .entry-title { font-size: 1.12rem; }
+  .reader { padding: 1.6rem 0 3rem; }
+  .pdf-page { margin-bottom: 0.75rem; }
+  .pill { padding: 0.45rem 1rem; }
   footer.site .wrap { flex-direction: column; gap: 0.4rem; }
 }
