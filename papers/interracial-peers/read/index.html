@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Effect of Interracial Peers on Political Preferences: Evidence from Longitudinal Data from Schools in the United States — Sebastian Garcia-Torres</title>
+<title>The Effect of Interracial Peers on Political Preferences: Evidence from Schools in the United States — Sebastian Garcia-Torres</title>
 <meta name="description" content="Working paper.">
 <link rel="canonical" href="https://www.sgarciatorres.com/papers/interracial-peers/read/">
-<meta property="og:title" content="The Effect of Interracial Peers on Political Preferences: Evidence from Longitudinal Data from Schools in the United States — Sebastian Garcia-Torres">
+<meta property="og:title" content="The Effect of Interracial Peers on Political Preferences: Evidence from Schools in the United States — Sebastian Garcia-Torres">
 <meta property="og:description" content="Working paper.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://www.sgarciatorres.com/papers/interracial-peers/read/">
@@ -44,7 +44,7 @@
 <main class="wrap">
 <article class="reader">
   <p class="up"><a href="/papers/interracial-peers/">&larr; Abstract</a></p>
-  <h1 class="reader-title">The Effect of Interracial Peers on Political Preferences: Evidence from Longitudinal Data from Schools in the United States</h1>
+  <h1 class="reader-title">The Effect of Interracial Peers on Political Preferences: Evidence from Schools in the United States</h1>
   <p class="reader-actions"><a class="pill" href="/papers/interracial-peers.pdf" download>Download PDF</a></p>
   <div id="pdf-pages" class="pdf-pages" data-src="/papers/interracial-peers.pdf">
     <p class="pdf-status">Loading the paper&hellip;</p>
@@ -94,7 +94,8 @@
 </script>
 <script src="/papers/pdfjs/pdf.min.js" integrity="sha512-q+4liFwdPC/bNdhUpZx6aXDx/h77yEQtn4I1slHydcbZK34nLaR3cAeYSJshoxIOq3mjEf7xJE8YWIUHMn+oCQ=="></script>
 <script>
-// Draws the paper on the page with PDF.js, so opening it never downloads a
+// Draws the paper on the page with PDF.js, with a selectable text layer so
+// passages can be copied. Opening it never downloads a
 // file, whatever the browser (Android phones and the in-app browsers of mail
 // and social apps would otherwise save it). Pages are drawn as they near the screen and dropped once far away,
 // so a long paper does not exhaust a phone's memory.
@@ -130,6 +131,8 @@
       var release = function (slot) {
         slot.gen++;
         if (slot.task) { slot.task.cancel(); slot.task = null; }
+        if (slot.textTask) { slot.textTask.cancel(); slot.textTask = null; }
+        if (slot.textLayer) { slot.textLayer.remove(); slot.textLayer = null; }
         if (slot.canvas) {
           slot.canvas.width = slot.canvas.height = 0;
           slot.canvas.remove();
@@ -143,7 +146,9 @@
           if (gen !== slot.gen) return;
           var unit = pg.getViewport({ scale: 1 });
           slot.style.aspectRatio = unit.width + ' / ' + unit.height;
-          var vp = pg.getViewport({ scale: slot.clientWidth / unit.width * dpr });
+          // One scale for layout (CSS pixels), the same times dpr for the bitmap.
+          var cssScale = slot.clientWidth / unit.width;
+          var vp = pg.getViewport({ scale: cssScale * dpr });
           var canvas = document.createElement('canvas');
           canvas.width = Math.floor(vp.width);
           canvas.height = Math.floor(vp.height);
@@ -153,8 +158,27 @@
             if (gen !== slot.gen) return;
             slot.canvas = canvas;
             slot.appendChild(canvas);
+            // Invisible, selectable text laid exactly over the drawing, so the
+            // paper can be copied from. PDF.js sizes it from --scale-factor.
+            slot.style.setProperty('--scale-factor', cssScale);
+            var layer = document.createElement('div');
+            layer.className = 'textLayer';
+            slot.appendChild(layer);
+            slot.textLayer = layer;
+            slot.textTask = pdfjsLib.renderTextLayer({
+              textContentSource: pg.streamTextContent(),
+              container: layer,
+              viewport: pg.getViewport({ scale: cssScale }),
+              textDivs: []
+            });
+            return slot.textTask.promise.then(function () {
+              slot.textTask = null;
+              var end = document.createElement('div');
+              end.className = 'endOfContent';
+              layer.appendChild(end);
+            });
           });
-        }).catch(function () { slot.task = null; });
+        }).catch(function () { slot.task = null; slot.textTask = null; });
       };
 
       var io = new IntersectionObserver(function (entries) {
